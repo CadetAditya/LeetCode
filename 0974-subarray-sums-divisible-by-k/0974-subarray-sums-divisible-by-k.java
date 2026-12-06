@@ -1,32 +1,23 @@
-
-import java.util.HashMap;
-import java.util.Map;
-
 class Solution {
     public int subarraysDivByK(int[] nums, int k) {
-        Map<Integer, Integer> map = new HashMap<>();
+        HashMap<Integer,Integer> hm=new HashMap<>(); //hm<sum,count>
 
-        map.put(0, 1);
+        hm.put(0,1);
+        int sum=0;
+        int count=0;
 
-        int prefixSum = 0;
-        int count = 0;
+        for(int n: nums){
+            sum+=n;
 
-        for (int num : nums) {
-            prefixSum += num;
+            int r=sum%k;
 
-            int remainder = prefixSum % k;
+            if(r<0) r+=k;
 
-            
-            if (remainder < 0) {
-                remainder += k;
+            if(hm.containsKey(r)){
+                count+=hm.get(r);
             }
 
-            count += map.getOrDefault(remainder, 0);
-
-            map.put(
-                remainder,
-                map.getOrDefault(remainder, 0) + 1
-            );
+            hm.put(r,hm.getOrDefault(r,0)+1);
         }
 
         return count;
