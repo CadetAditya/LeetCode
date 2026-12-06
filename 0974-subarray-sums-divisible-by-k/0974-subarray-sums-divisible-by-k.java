@@ -1,6 +1,6 @@
 class Solution {
     public int subarraysDivByK(int[] nums, int k) {
-        HashMap<Integer,Integer> hm=new HashMap<>(); //hm<sum,count>
+        HashMap<Integer,Integer> hm=new HashMap<>(); //hm<remainder,count>
 
         hm.put(0,1);
         int sum=0;
