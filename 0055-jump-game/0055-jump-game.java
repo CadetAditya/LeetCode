@@ -1,6 +1,6 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        int currEnd=0;
+        // int currEnd=0;
         int farthest=0;
 
         if(nums.length==1) return true;
@@ -10,7 +10,7 @@ class Solution {
             farthest=Math.max(farthest,i+nums[i]);
             if(i==farthest){
                 if(nums[i]==0) return false;
-                farthest=i+nums[i];
+                // farthest=i+nums[i];
             }
         }
 
