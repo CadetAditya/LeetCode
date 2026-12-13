@@ -1,20 +1,17 @@
 class Solution {
     public boolean canJump(int[] nums) {
-        // int currEnd=0;
-        int farthest=0;
+        int far=0;
 
-        if(nums.length==1) return true;
-        // if(nums[0]==0) return false;
+        if(nums.length == 1) return true;
 
-        for(int i=0;i<nums.length-1;i++){
-            farthest=Math.max(farthest,i+nums[i]);
-            if(i==farthest){
-                if(nums[i]==0) return false;
-                // farthest=i+nums[i];
-            }
+        for(int i=0;i<nums.length;i++){
+            far=Math.max(far,i+nums[i]);
+
+            if(far >= nums.length-1) return true;
+
+            if(i == far && nums[i] == 0) return false;
         }
 
-        if(farthest >= nums.length-1) return true;
-        return false;
+        return true;
     }
 }
